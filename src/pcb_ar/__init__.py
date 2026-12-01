@@ -1,5 +1,9 @@
-"""PCB microscope AR annotation system."""
+'''PCB microscope AR annotation system.'''
 
-__version__ = "0.13.11"
-APP_NAME = "PCB AR Annotator"
-APP_NAME_CN = "PCB AR"
+try:
+    import onnxruntime as _onnxruntime
+except Exception:
+    pass
+__version__ = '0.20.39'
+APP_NAME = 'PCB AR Annotator'
+APP_NAME_CN = 'PCB AR'
