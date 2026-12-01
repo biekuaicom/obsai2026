@@ -1,13 +1,22 @@
+# Recovered v0.20.39 package metadata.
+# The attached pyproject was reconstructed (it was not in the Windows bundle):
+# name, version 0.20.39, and the import set numpy / OpenCV / PyQt6, plus
+# optional onnxruntime + rapidocr. OpenCV stays the repo's pinned
+# opencv-python-headless build: docs/04 records that opencv-python ships Qt
+# plugins that clash with PyQt6. License, authors, URLs, the pcb-ar script,
+# asset package-data, dev extra, and pytest settings are the existing repo
+# structure and still apply. GPL-3.0-only is unchanged.
+
 [build-system]
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pcb-ar-annotator"
-version = "0.13.11"
-description = "PCB microscope live AR annotation and verification desktop app"
+version = "0.20.39"
+description = "PCB microscope AR annotation system"
 readme = "README.md"
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.12"
 license = { text = "GPL-3.0-only" }
 authors = [{ name = "biekuaicom" }]
 dependencies = [
@@ -17,6 +26,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+ai = ["onnxruntime", "rapidocr"]
 dev = ["pytest==8.4.2", "pyinstaller==6.16.0"]
 
 [project.urls]
@@ -25,6 +35,7 @@ Repository = "https://github.com/biekuaicom/obsai2026"
 
 [project.scripts]
 pcb-ar = "pcb_ar.app:main"
+pcb-ar-annotator = "pcb_ar.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
